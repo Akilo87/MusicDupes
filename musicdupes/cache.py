@@ -14,7 +14,8 @@ import sys
 import time
 from typing import Iterable, Iterator, Optional
 
-SCHEMA_VERSION = 4
+# 5: Bandbreite neu gemessen (Randfehler der Glaettung behoben, 1.1.1).
+SCHEMA_VERSION = 5
 
 _COLUMNS = (
     "path", "size", "mtime", "file_hash", "audio_hash",

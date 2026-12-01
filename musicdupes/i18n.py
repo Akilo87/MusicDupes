@@ -247,6 +247,8 @@ DE = {
     "state.cancelled": "Abgebrochen",
     "state.failed": "Fehlgeschlagen",
     "state.no_data": "Keine Daten",
+    "empty.no_groups": "Keine Duplikate gefunden – {tracks} Dateien geprüft.\n\n"
+                       "Alle Dateien mit ihrer Qualität stehen im Reiter „Dateiqualität“.",
     "progress.of": "{stage} – {done} von {total} (%p %)",
     "progress.plain": "{stage} – {done}",
     "status.start": "Ordner wählen und Scan starten. {workers} Worker-Prozesse verfügbar.",
@@ -563,6 +565,8 @@ EN = {
     "state.cancelled": "Cancelled",
     "state.failed": "Failed",
     "state.no_data": "No data",
+    "empty.no_groups": "No duplicates found – {tracks} files checked.\n\n"
+                       "All files and their quality are listed on the \"File quality\" tab.",
     "progress.of": "{stage} – {done} of {total} (%p %)",
     "progress.plain": "{stage} – {done}",
     "status.start": "Choose a folder and start the scan. {workers} worker processes available.",

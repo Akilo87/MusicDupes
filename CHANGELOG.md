@@ -3,6 +3,27 @@
 All notable changes to this project are documented here.
 Format loosely follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.1.1] — 2026-12-01
+
+### Fixed
+* **Measured bandwidth was often too high.** Smoothing the spectrum padded
+  the upper edge with zeros, which lifted the last bins above the detection
+  threshold. Many files therefore showed a full 22.1 kHz, and an MP3 with a
+  thin sound could pass as lossless. On a real 2,222-track library 685
+  values changed, mostly from 22.1 kHz to 20–21.7 kHz.
+* **"Suspected transcode" now starts below 18 kHz** instead of 19.5 kHz.
+  With the corrected measurement, older recordings and some masters roll off
+  naturally from about 18 kHz; the hard cut of AAC sits at 16 kHz, that of a
+  128–160 kbps MP3 at 17–17.8 kHz.
+* The cache is rebuilt once on first start, so every file is measured the
+  new way (about 4 minutes for 2,200 tracks).
+
+### Changed
+* **A scan without duplicates no longer leaves an empty list.** The list now
+  says "No duplicates found – N files checked" and points to the
+  *File quality* tab, where all files are listed.
+* README screenshots show a demo library instead of test files.
+
 ## [1.1.0] — 2026-10-26
 
 First public release.

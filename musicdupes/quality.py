@@ -19,8 +19,11 @@ from .fingerprint import BIN_HZ
 FULL_BANDWIDTH_HZ = 20_500.0
 MIN_USEFUL_HZ = 11_000.0
 
-# Unterhalb dieser Grenze passt "verlustfrei" nicht zum Inhalt.
-TRANSCODE_SUSPECT_HZ = 19_500.0
+# Unterhalb dieser Grenze passt "verlustfrei" nicht zum Inhalt. 18 kHz statt
+# knapp unter 20: Alte Aufnahmen und manches Mastering fallen schon ab gut
+# 18 kHz natuerlich ab. Der harte Schnitt von AAC liegt bei 16 kHz, der einer
+# MP3 mit 128-160 kbps bei 17-17,8 kHz.
+TRANSCODE_SUSPECT_HZ = 18_000.0
 
 
 def spectral_cutoff(power_sum: np.ndarray, frames: int) -> float:
@@ -41,9 +44,13 @@ def spectral_cutoff(power_sum: np.ndarray, frames: int) -> float:
     db = 10.0 * np.log10(psd + 1e-20)
 
     # Glaetten, damit einzelne Ausreisser die Kante nicht verschieben.
+    # Die Raender mit ihrem eigenen Pegel auffuellen: Nullen waeren hier
+    # 0 dB und heben die oberste Kante ueber die Schwelle - dann gilt jede
+    # MP3 mit duennem Klang als voll bis 22 kHz.
     window = 9
     kernel = np.ones(window, dtype=np.float64) / window
-    smooth = np.convolve(db, kernel, mode="same")
+    padded = np.pad(db, window // 2, mode="edge")
+    smooth = np.convolve(padded, kernel, mode="valid")
 
     lo = int(1000.0 / BIN_HZ)
     hi = min(int(5000.0 / BIN_HZ), smooth.size - 1)

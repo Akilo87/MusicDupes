@@ -412,6 +412,16 @@ class MainWindow(QMainWindow):
         header.setSectionResizeMode(QHeaderView.Interactive)
         header.setStretchLastSection(True)
         header.setToolTip(t("tip.headers"))
+
+        # Ohne Treffer bliebe die Liste einfach leer - das sieht aus, als
+        # hätte der Scan gar nicht stattgefunden.
+        self.empty_label = QLabel()
+        self.empty_label.setAlignment(Qt.AlignCenter)
+        self.empty_label.setWordWrap(True)
+        self.empty_label.setStyleSheet("color: rgba(140,140,140,235); font-size: 15px;")
+        self.empty_label.setAttribute(Qt.WA_TransparentForMouseEvents)
+        self.empty_label.hide()
+        QVBoxLayout(self.tree.viewport()).addWidget(self.empty_label)
         return self.tree
 
     def _build_details(self) -> QWidget:
@@ -541,6 +551,7 @@ class MainWindow(QMainWindow):
             return
 
         self.tree.clear()
+        self.empty_label.hide()
         self.detail_text.clear()
         self.detail_title.setText(t("sel.none"))
         self._busy(True)
@@ -703,6 +714,9 @@ class MainWindow(QMainWindow):
         if errors:
             message += t("status.errors", count=errors)
         self.status.showMessage(message)
+
+        self.empty_label.setText(t("empty.no_groups", tracks=stats.get("tracks", 0)))
+        self.empty_label.setVisible(self.tree.topLevelItemCount() == 0)
 
     def _add_error_section(self) -> None:
         """Nicht lesbare Dateien anzeigen statt stillschweigend zu übergehen.
